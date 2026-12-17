@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko Nusantara — Modern Online Store</title>
+<meta name="description" content="Complete modern storefront: cart, WhatsApp checkout, search/filter/sort, ID/EN/KO, dark mode, ambient music. Static, offline-capable, zero dependencies.">
+<meta property="og:title" content="Toko Nusantara — Modern Online Store">
+<meta property="og:description" content="Handpicked local artisan goods. Order via WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3ET%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Toko Nusantara","description":"Handpicked local artisan goods, shipped across Indonesia.","email":"hello@example.com","currenciesAccepted":"IDR","paymentAccepted":"WhatsApp order"}
+</script>
+<style>
+:root{--bg:#faf7f2;--surface:#fff;--surface2:#f1ebe1;--text:#1c1917;--muted:#57534e;--accent:#0f766e;--accent2:#b45309;--border:#e7e0d3;--shadow:0 10px 30px rgba(28,25,23,.12);--radius:18px}
+html[data-theme="dark"]{--bg:#121110;--surface:#1d1b19;--surface2:#292624;--text:#f5f0e8;--muted:#b8b0a4;--accent:#2dd4bf;--accent2:#fbbf24;--border:#38332e;--shadow:0 10px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+.btn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:.65rem 1.2rem;background:var(--accent);color:#fff;font-weight:650;transition:transform .15s}
+html[data-theme="dark"] .btn{color:#06231f}
+.btn:active{transform:scale(.96)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar{max-width:1180px;margin:auto;display:flex;gap:.6rem;align-items:center;padding:.7rem 1rem;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.25rem;margin-right:auto}.logo span{color:var(--accent)}
+select,input[type=search]{font:inherit;padding:.55rem .8rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:.55rem .9rem}
+.hero{max-width:1180px;margin:auto;padding:3rem 1rem 1.5rem;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2rem 0;line-height:1.12}
+.hero p{color:var(--muted);max-width:640px;margin:.6rem auto 1.2rem}
+main{max-width:1180px;margin:auto;padding:0 1rem 4rem}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.tabs{display:flex;gap:.45rem;flex-wrap:wrap}
+.tab{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:.5rem 1rem}
+.tab[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html[data-theme="dark"] .tab[aria-pressed=true]{color:#06231f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .body{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.badge{align-self:flex-start;font-size:.72rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;padding:.18rem .55rem;border-radius:999px;background:var(--accent2);color:#fff}
+.badge.best{background:var(--accent)} .badge.new{background:#7c3aed}
+.price{font-weight:800;font-size:1.1rem}.was{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:.92rem;margin-left:.4rem}
+.muted{color:var(--muted)} .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.card .actions{margin-top:auto;display:flex;gap:.5rem}.card .actions .btn{flex:1}
+.rail h2{margin:2rem 0 .8rem}
+.rail .track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,280px);gap:1rem;overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x mandatory}
+.rail .card{scroll-snap-align:start}
+.empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+footer{border-top:1px solid var(--border);background:var(--surface)}
+.foot{max-width:1180px;margin:auto;padding:2rem 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+footer a{color:var(--accent)}
+#floatCart{position:fixed;right:1rem;bottom:1rem;z-index:50;box-shadow:var(--shadow);display:none}
+#floatCart.show{display:block;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+dialog{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);max-width:min(680px,94vw);width:100%;padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg-body{padding:1.2rem}.dlg-body img{width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.thumbs{display:flex;gap:.5rem;margin:.6rem 0}.thumbs button{border:2px solid var(--border);border-radius:10px;padding:0;overflow:hidden;background:none}
+.thumbs img{width:74px;height:52px;object-fit:cover;display:block}
+.chip{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:.4rem .85rem}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff}
+.qty{display:inline-flex;align-items:center;gap:.6rem}.qty button{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:1.1rem}
+.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(420px,94vw);background:var(--surface);padding:1.2rem;overflow:auto;box-shadow:var(--shadow)}
+.cart-line{display:flex;gap:.7rem;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.cart-line img{width:64px;height:52px;object-fit:cover;border-radius:10px}
+.music{display:flex;gap:.45rem;align-items:center}
+#nowPlaying{font-size:.85rem;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo" id="logo">Toko<span>Nusantara</span></div>
+  <div class="music" role="group" aria-label="Background music">
+    <button class="icon-btn" id="musicBtn" aria-pressed="false">♪ <span data-i18n="music">Musik</span></button>
+    <button class="icon-btn" id="nextTrack" aria-label="Next track">⏭</button>
+    <span id="nowPlaying" aria-live="polite"></span>
+  </div>
+  <label class="muted" for="langSel" data-i18n="language">Bahasa</label>
+  <select id="langSel" aria-label="Language">
+    <option value="id">Bahasa Indonesia</option><option value="en">English</option><option value="ko">한국어</option>
+  </select>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle dark / light mode">🌙</button>
+  <button class="btn" id="cartBtn">🛒 <span data-i18n="cart">Keranjang</span> (<span id="cartCount">0</span>)</button>
+</div></header>
+
+<section class="hero">
+  <h1 id="heroTitle">Toko Nusantara</h1>
+  <p id="heroTag"></p>
+  <a href="#catalog"><button class="btn" data-i18n="shopNow">Belanja Sekarang</button></a>
+</section>
+
+<main id="catalog">
+  <div class="toolbar" role="search">
+    <input type="search" id="search" data-i18n-ph="searchPh" placeholder="Cari produk…" aria-label="Search products" style="flex:1;min-width:180px">
+    <label class="muted" for="sortSel" data-i18n="sort">Urutkan</label>
+    <select id="sortSel">
+      <option value="featured" data-i18n="sortFeatured">Unggulan</option>
+      <option value="priceAsc" data-i18n="sortAsc">Harga terendah</option>
+      <option value="priceDesc" data-i18n="sortDesc">Harga tertinggi</option>
+      <option value="name" data-i18n="sortName">Nama A–Z</option>
+    </select>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+  <section class="rail" id="railWrap"><h2 data-i18n="featured">Pilihan Unggulan</h2><div class="track" id="rail"></div></section>
+  <h2 data-i18n="allProducts" style="margin-top:2rem">Semua Produk</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><p data-i18n="empty">Tidak ada produk yang cocok. Coba kata kunci lain.</p></div>
+</main>
+
+<footer><div class="foot">
+  <div><strong id="footName"></strong><p class="muted" id="footTag"></p></div>
+  <div><strong data-i18n="contact">Kontak</strong>
+    <p><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a><br>
+    <a id="footMail" href="#">Email</a><br>
+    <a id="footIg" href="#" target="_blank" rel="noopener">Instagram</a></p></div>
+  <div><strong data-i18n="address">Alamat</strong><p class="muted" id="footAddr"></p></div>
+</div></footer>
+
+<button class="btn" id="floatCart">🛒 <span id="floatTotal"></span></button>
+
+<dialog id="detail" aria-labelledby="dName"><div class="dlg-body">
+  <div class="row" style="justify-content:space-between"><h2 id="dName" style="margin:0"></h2>
+  <button class="icon-btn" id="dClose" aria-label="Close">✕</button></div>
+  <img id="dImg" alt="">
+  <div class="thumbs" id="dThumbs" role="group" aria-label="Gallery"></div>
+  <p class="muted" id="dDesc"></p>
+  <div id="dVariants"></div>
+  <div class="row" style="justify-content:space-between;margin-top:1rem">
+    <span class="price" id="dPrice"></span>
+    <span class="qty"><button id="dMinus" aria-label="Decrease quantity">−</button><strong id="dQty">1</strong><button id="dPlus" aria-label="Increase quantity">+</button></span>
+  </div>
+  <button class="btn" id="dAdd" style="width:100%;margin-top:1rem" data-i18n="addCart">Tambah ke Keranjang</button>
+</div></dialog>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel">
+    <div class="row" style="justify-content:space-between"><h2 id="cartTitle" data-i18n="cart">Keranjang</h2>
+    <button class="icon-btn" id="drawerClose" aria-label="Close cart">✕</button></div>
+    <div id="cartLines"></div>
+    <p class="empty" id="cartEmpty" data-i18n="cartEmpty">Keranjang kosong.</p>
+    <div class="row" style="justify-content:space-between;font-size:1.15rem"><strong data-i18n="total">Total</strong><strong id="cartTotal">Rp0</strong></div>
+    <button class="btn" id="checkout" style="width:100%;margin-top:1rem">💬 <span data-i18n="checkout">Checkout via WhatsApp</span></button>
+    <p class="muted" data-i18n="checkoutNote">Anda akan diarahkan ke WhatsApp dengan pesan pesanan terisi otomatis.</p>
+  </aside>
+</div>
+
+<script src="store-config.js"></script>
+<script>
+"use strict";
+const CFG = window.STORE_CONFIG;
+const I18N = {
+ id:{music:"Musik",language:"Bahasa",cart:"Keranjang",shopNow:"Belanja Sekarang",searchPh:"Cari produk…",sort:"Urutkan",sortFeatured:"Unggulan",sortAsc:"Harga terendah",sortDesc:"Harga tertinggi",sortName:"Nama A–Z",featured:"Pilihan Unggulan",allProducts:"Semua Produk",empty:"Tidak ada produk yang cocok. Coba kata kunci lain.",contact:"Kontak",address:"Alamat",addCart:"Tambah ke Keranjang",detail:"Detail",total:"Total",checkout:"Checkout via WhatsApp",checkoutNote:"Anda akan diarahkan ke WhatsApp dengan pesan pesanan terisi otomatis.",cartEmpty:"Keranjang kosong.",all:"Semua",badgeNew:"Baru",badgeBest:"Terlaris",badgePromo:"Promo",orderHello:"Halo, saya ingin memesan:",orderTotal:"Total",remove:"Hapus",nowPlaying:"Memutar"},
+ en:{music:"Music",language:"Language",cart:"Cart",shopNow:"Shop Now",searchPh:"Search products…",sort:"Sort",sortFeatured:"Featured",sortAsc:"Price: low to high",sortDesc:"Price: high to low",sortName:"Name A–Z",featured:"Featured Picks",allProducts:"All Products",empty:"No products match. Try another keyword.",contact:"Contact",address:"Address",addCart:"Add to Cart",detail:"Details",total:"Total",checkout:"Checkout via WhatsApp",checkoutNote:"You will be taken to WhatsApp with your order pre-filled.",cartEmpty:"Your cart is empty.",all:"All",badgeNew:"New",badgeBest:"Best Seller",badgePromo:"Promo",orderHello:"Hello, I would like to order:",orderTotal:"Total",remove:"Remove",nowPlaying:"Playing"},
+ ko:{music:"음악",language:"언어",cart:"장바구니",shopNow:"지금 쇼핑",searchPh:"상품 검색…",sort:"정렬",sortFeatured:"추천순",sortAsc:"가격 낮은순",sortDesc:"가격 높은순",sortName:"이름순",featured:"추천 상품",allProducts:"전체 상품",empty:"일치하는 상품이 없습니다. 다른 검색어를 시도하세요.",contact:"연락처",address:"주소",addCart:"장바구니에 담기",detail:"상세",total:"합계",checkout:"WhatsApp으로 주문",checkoutNote:"주문 내용이 자동으로 채워진 WhatsApp으로 이동합니다.",cartEmpty:"장바구니가 비어 있습니다.",all:"전체",badgeNew:"신상품",badgeBest:"베스트셀러",badgePromo:"프로모션",orderHello:"안녕하세요, 주문하고 싶습니다:",orderTotal:"합계",remove:"삭제",nowPlaying:"재생 중"}
+};
+let lang = localStorage.getItem("lang") || "id";
+let category = "all", query = "", sort = "featured";
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+const $ = s => document.querySelector(s);
+const t = k => I18N[lang][k] || k;
+const money = n => new Intl.NumberFormat(lang==="ko"?"ko-KR":lang==="en"?"en-US":"id-ID",{style:"currency",currency:CFG.currency,maximumFractionDigits:0}).format(n);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Generated placeholder artwork (original SVG, no external assets). */
+function artwork(p, seed){
+  const h=p.hue, h2=(h+40+seed*25)%360, initial=esc(p.name.en.charAt(0));
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h},65%,72%)'/><stop offset='1' stop-color='hsl(${h2},60%,45%)'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><circle cx='${180+seed*140}' cy='150' r='110' fill='hsla(${h2},70%,90%,.35)'/><circle cx='640' cy='${420-seed*60}' r='150' fill='hsla(${h},70%,25%,.22)'/><text x='400' y='345' font-size='190' text-anchor='middle' fill='rgba(255,255,255,.92)' font-family='Georgia,serif' font-weight='700'>${initial}</text><text x='400' y='520' font-size='30' text-anchor='middle' fill='rgba(255,255,255,.85)' font-family='sans-serif'>${esc(p.name.en)}</text></svg>`;
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(svg);
+}
+function badgeHtml(p){
+  if(!p.badge) return "";
+  const label={new:t("badgeNew"),best:t("badgeBest"),promo:t("badgePromo")}[p.badge];
+  return `<span class="badge ${p.badge}">${label}</span>`;
+}
+function cardHtml(p){
+  return `<article class="card">
+    <img loading="lazy" src="${artwork(p,0)}" alt="${esc(p.name[lang])}">
+    <div class="body">${badgeHtml(p)}
+      <strong>${esc(p.name[lang])}</strong>
+      <span class="muted">${esc(p.desc[lang])}</span>
+      <span><span class="price">${money(p.price)}</span>${p.compareAt?`<span class="was">${money(p.compareAt)}</span>`:""}</span>
+      <div class="actions">
+        <button class="btn ghost" data-detail="${p.id}">${t("detail")}</button>
+        <button class="btn" data-add="${p.id}">${t("addCart")}</button>
+      </div>
+    </div></article>`;
+}
+function visibleProducts(){
+  let list=CFG.products.filter(p=>(category==="all"||p.category===category)&&
+    (p.name[lang]+" "+p.name.en+" "+p.desc[lang]).toLowerCase().includes(query));
+  if(sort==="priceAsc")list=[...list].sort((a,b)=>a.price-b.price);
+  if(sort==="priceDesc")list=[...list].sort((a,b)=>b.price-a.price);
+  if(sort==="name")list=[...list].sort((a,b)=>a.name[lang].localeCompare(b.name[lang]));
+  return list;
+}
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  $("#heroTitle").textContent=CFG.store.name;
+  $("#heroTag").textContent=CFG.store.tagline[lang];
+  $("#footName").textContent=CFG.store.name;
+  $("#footTag").textContent=CFG.store.tagline[lang];
+  $("#footAddr").textContent=CFG.store.address;
+  $("#footWa").href="https://wa.me/"+CFG.store.whatsapp;
+  $("#footMail").href="mailto:"+CFG.store.email; $("#footMail").textContent=CFG.store.email;
+  $("#footIg").href=CFG.store.instagram;
+  $("#tabs").innerHTML=[{id:"all",name:{[lang]:t("all")}},...CFG.categories]
+    .map(c=>`<button class="tab" data-cat="${c.id}" aria-pressed="${category===c.id}">${esc(c.name[lang])}</button>`).join("");
+  const featured=CFG.products.filter(p=>p.badge==="best"||p.badge==="promo").slice(0,6);
+  $("#rail").innerHTML=featured.map(cardHtml).join("");
+  const list=visibleProducts();
+  $("#grid").innerHTML=list.map(cardHtml).join("");
+  $("#empty").hidden=list.length>0;
+  renderCart();
+}
+function cartTotal(){return cart.reduce((s,l)=>s+l.price*l.qty,0)}
+function renderCart(){
+  const count=cart.reduce((s,l)=>s+l.qty,0);
+  $("#cartCount").textContent=count;
+  $("#floatCart").classList.toggle("show",count>0);
+  $("#floatTotal").textContent=count+" · "+money(cartTotal());
+  $("#cartEmpty").style.display=count?"none":"block";
+  $("#cartTotal").textContent=money(cartTotal());
+  $("#cartLines").innerHTML=cart.map((l,i)=>{
+    const p=CFG.products.find(x=>x.id===l.id);
+    return `<div class="cart-line"><img src="${artwork(p,0)}" alt="">
+      <div style="flex:1"><strong>${esc(p.name[lang])}</strong><br>
+      <span class="muted">${esc(l.variant||"")}</span><br>
+      <span class="qty"><button data-dec="${i}" aria-label="-">−</button>${l.qty}<button data-inc="${i}" aria-label="+">+</button></span>
+      <button class="chip" data-remove="${i}">${t("remove")}</button></div>
+      <strong>${money(l.price*l.qty)}</strong></div>`;
+  }).join("");
+  localStorage.setItem("cart",JSON.stringify(cart));
+}
+function addToCart(id,variant,qty){
+  const p=CFG.products.find(x=>x.id===id);
+  const key=id+"|"+(variant||"");
+  const line=cart.find(l=>l.key===key);
+  if(line)line.qty+=qty; else cart.push({key,id,variant:variant||"",qty,price:p.price});
+  renderCart();
+  const fc=$("#floatCart");fc.classList.remove("show");void fc.offsetWidth;fc.classList.add("show");
+  if(navigator.vibrate)navigator.vibrate(15);
+}
+/* Detail dialog */
+let detailId=null, detailQty=1, detailVariant={};
+function openDetail(id){
+  const p=CFG.products.find(x=>x.id===id); detailId=id; detailQty=1; detailVariant={};
+  $("#dName").textContent=p.name[lang];
+  $("#dDesc").textContent=p.desc[lang];
+  $("#dPrice").innerHTML=money(p.price)+(p.compareAt?`<span class="was">${money(p.compareAt)}</span>`:"");
+  $("#dQty").textContent="1";
+  $("#dImg").src=artwork(p,0); $("#dImg").alt=p.name[lang];
+  $("#dThumbs").innerHTML=[0,1,2].map(s=>`<button data-thumb="${s}" aria-label="View ${s+1}"><img src="${artwork(p,s)}" alt=""></button>`).join("");
+  $("#dVariants").innerHTML=Object.entries(p.variants||{}).map(([k,opts])=>{
+    detailVariant[k]=opts[0];
+    return `<p><strong style="text-transform:capitalize">${esc(k)}</strong><br>`+
+      opts.map(o=>`<button class="chip" data-var="${esc(k)}" data-val="${esc(o)}" aria-pressed="${o===opts[0]}">${esc(o)}</button>`).join(" ")+`</p>`;
+  }).join("");
+  $("#detail").showModal();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.classList.contains("btn")){ /* ripple */
+    const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";
+    const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+"px";
+    s.style.left=(e.clientX-r.left-d/2)+"px";s.style.top=(e.clientY-r.top-d/2)+"px";
+    b.appendChild(s);setTimeout(()=>s.remove(),600);
+  }
+  if(b.dataset.cat){category=b.dataset.cat;render()}
+  if(b.dataset.add)addToCart(b.dataset.add,"",1);
+  if(b.dataset.detail)openDetail(b.dataset.detail);
+  if(b.dataset.thumb!==undefined&&detailId){const p=CFG.products.find(x=>x.id===detailId);$("#dImg").src=artwork(p,+b.dataset.thumb)}
+  if(b.dataset.var){detailVariant[b.dataset.var]=b.dataset.val;
+    b.parentElement.querySelectorAll("[data-var]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+  if(b.dataset.inc!==undefined){cart[+b.dataset.inc].qty++;renderCart()}
+  if(b.dataset.dec!==undefined){const l=cart[+b.dataset.dec];l.qty--;if(l.qty<1)cart.splice(+b.dataset.dec,1);renderCart()}
+  if(b.dataset.remove!==undefined){cart.splice(+b.dataset.remove,1);renderCart()}
+});
+$("#dClose").onclick=()=>$("#detail").close();
+$("#dPlus").onclick=()=>$("#dQty").textContent=++detailQty;
+$("#dMinus").onclick=()=>{detailQty=Math.max(1,detailQty-1);$("#dQty").textContent=detailQty};
+$("#dAdd").onclick=()=>{addToCart(detailId,Object.values(detailVariant).join(" / "),detailQty);$("#detail").close();openDrawer()};
+$("#search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
+$("#sortSel").onchange=e=>{sort=e.target.value;render()};
+$("#langSel").value=lang;
+$("#langSel").onchange=e=>{lang=e.target.value;localStorage.setItem("lang",lang);render()};
+/* Theme: system preference first, then saved choice */
+const urlParams=new URLSearchParams(location.search); if(urlParams.get("lang")){lang=urlParams.get("lang");$("#langSel").value=lang;render()}
+const savedTheme=urlParams.get("theme")||localStorage.getItem("theme");
+const prefersDark=matchMedia("(prefers-color-scheme: dark)").matches;
+function setTheme(dark){document.documentElement.dataset.theme=dark?"dark":"light";$("#themeBtn").textContent=dark?"☀️":"🌙";localStorage.setItem("theme",dark?"dark":"light")}
+setTheme(savedTheme?savedTheme==="dark":prefersDark);
+$("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme!=="dark");
+/* Cart drawer */
+function openDrawer(){$("#drawer").classList.add("open");$("#drawerClose").focus()}
+function closeDrawer(){$("#drawer").classList.remove("open")}
+$("#cartBtn").onclick=openDrawer; $("#floatCart").onclick=openDrawer;
+$("#drawerClose").onclick=closeDrawer; $("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+$("#checkout").onclick=()=>{
+  if(!cart.length)return;
+  const lines=cart.map(l=>{const p=CFG.products.find(x=>x.id===l.id);
+    return `• ${p.name[lang]}${l.variant?" ("+l.variant+")":""} x${l.qty} — ${money(l.price*l.qty)}`});
+  const msg=[t("orderHello"),...lines,`${t("orderTotal")}: ${money(cartTotal())}`].join("\n");
+  window.open("https://wa.me/"+CFG.store.whatsapp+"?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+/* Ambient music: original generative WebAudio pads (no audio files,
+   nothing to license). Day playlist 06:00–17:59, night otherwise.
+   No autoplay — starts only on toggle. Tracks advance sequentially. */
+const PLAYLISTS={
+ day:[{title:"Morning Market (generative)",notes:[261.6,329.6,392,493.9]},{title:"Sunny Arcade (generative)",notes:[293.7,370,440,554.4]},{title:"Garden Breeze (generative)",notes:[329.6,415.3,493.9,587.3]}],
+ night:[{title:"Night Stall (generative)",notes:[220,261.6,329.6,392]},{title:"Moonlit Alley (generative)",notes:[196,246.9,293.7,370]},{title:"Quiet Lanterns (generative)",notes:[174.6,220,261.6,349.2]}]
+};
+let audioCtx=null,musicOn=false,trackIdx=0,trackTimer=null,activeNodes=[];
+function currentPlaylist(){const h=new Date().getHours();return (h>=6&&h<18)?PLAYLISTS.day:PLAYLISTS.night}
+function stopTrack(){activeNodes.forEach(n=>{try{n.stop()}catch(_){}});activeNodes=[];clearTimeout(trackTimer)}
+function playTrack(){
+  stopTrack();
+  const list=currentPlaylist(),track=list[trackIdx%list.length];
+  $("#nowPlaying").textContent=t("nowPlaying")+": "+track.title;
+  const master=audioCtx.createGain();master.gain.value=0.0;master.connect(audioCtx.destination);
+  master.gain.linearRampToValueAtTime(0.12,audioCtx.currentTime+1.5);
+  track.notes.forEach((f,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=f;
+    g.gain.value=0;g.gain.linearRampToValueAtTime(0.5/(i+1),audioCtx.currentTime+2+i);
+    o.connect(g).connect(master);o.start();activeNodes.push(o);
+  });
+  trackTimer=setTimeout(()=>{if(musicOn){trackIdx++;playTrack()}},30000); /* 30 s per generative track */
+}
+$("#musicBtn").onclick=()=>{
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  musicOn=!musicOn;
+  $("#musicBtn").setAttribute("aria-pressed",musicOn);
+  if(musicOn){audioCtx.resume();playTrack()}else{stopTrack();$("#nowPlaying").textContent=""}
+};
+$("#nextTrack").onclick=()=>{if(musicOn){trackIdx++;playTrack()}};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
